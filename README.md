@@ -5,7 +5,7 @@ A desktop GUI app to speak like Rocky, the Eridian alien from *Project Hail Mary
 ## Workflow
 
 ```text
-Input Text  ->  [OpenRouter Free LLM]  ->  Rocky-speak Text
+Input Text  ->  [OpenRouter Nemotron Free LLM]  ->  Rocky-speak Text
                                             |
                                  [XTTS v2 / YourTTS]
                                             |
@@ -80,6 +80,6 @@ Config is saved to `~/.rocky_say/config.json`.
 
 ## How the LLM Transform Works
 
-The app sends the transform prompt to OpenRouter's free router (`openrouter/free`), which routes the request to an available free model. That model receives a detailed Rocky-speak system prompt so the output keeps Rocky's clipped grammar, repeated emphasis, and `, question?` phrasing.
+The app sends the transform prompt to OpenRouter using the pinned model `nvidia/nemotron-3-super-120b-a12b:free`. That model receives a detailed Rocky-speak system prompt so the output keeps Rocky's clipped grammar, repeated emphasis, and `, question?` phrasing.
 
 If the API key is missing or the API is unreachable, the app falls back to the original rule-based `rocky_transform()` automatically.
