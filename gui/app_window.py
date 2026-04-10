@@ -278,7 +278,11 @@ class RockyVoiceApp(ctk.CTk):
                         self._source_label.configure(text="OpenRouter Free LLM", text_color="#5b9bd5")
                         self._set_status("Transformed via OpenRouter free LLM.", "#5b9bd5")
                     else:
-                        reason = "rule-based fallback" if api_key else "no API key - using rule-based"
+                        reason = (
+                            "OpenRouter unavailable or rate-limited - using rule-based"
+                            if api_key
+                            else "no API key - using rule-based"
+                        )
                         self._source_label.configure(text="Rule-based", text_color="gray50")
                         self._set_status(f"Transformed ({reason}).", "orange")
 

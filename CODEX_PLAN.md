@@ -15,7 +15,7 @@ A Python desktop GUI app that:
 
 ```text
 [Input Text]
-    -> [OpenRouter Nemotron Free LLM]
+    -> [OpenRouter Gemma Free LLM]
     -> [Editable Rocky Text]
     -> [Preview Sound] -> system speakers
     -> [Speak via Rocky Voice] -> TTS -> WAV -> virtual mic
@@ -48,14 +48,14 @@ rocky_gui/
 - Uses `~/.rocky_say/config.json`
 - Defines:
   - `OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"`
-  - `OPENROUTER_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"`
+  - `OPENROUTER_MODEL = "google/gemma-3n-e2b-it:free"`
   - `REFERENCE_WAV`
   - default voice model and speed
 
 ### `llm_transform.py`
 
 - Sends Rocky transform requests to OpenRouter
-- Uses model `nvidia/nemotron-3-super-120b-a12b:free`
+- Uses model `google/gemma-3n-e2b-it:free`
 - Applies the Rocky system prompt
 - Falls back to `rule_transform.rocky_transform()` if:
   - API key is missing
@@ -110,7 +110,7 @@ Fields:
 ## Runtime Behavior
 
 - `Transform to Rocky-speak`
-  - calls the pinned OpenRouter Nemotron free model
+  - calls the pinned OpenRouter Gemma free model
   - falls back to rule-based Rocky text on failure
 - `Preview Sound`
   - generates or reuses cached audio
@@ -137,6 +137,6 @@ Branch: `free-llm`
 Purpose:
 
 - Remove DeepSeek usage
-- Use OpenRouter with the pinned NVIDIA Nemotron free model
+- Use OpenRouter with the pinned Google Gemma free model
 - Keep the app functional without an API key via rule fallback
 - Preserve preview, editable text, and lower-latency TTS behavior

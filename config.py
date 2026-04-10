@@ -11,7 +11,7 @@ SERVER_PORT = 59720
 CONFIG_FILE = os.path.join(ROCKY_DIR, "config.json")
 
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
-OPENROUTER_MODEL = "nvidia/nemotron-3-super-120b-a12b:free"
+OPENROUTER_MODEL = "google/gemma-3n-e2b-it:free"
 
 DEFAULT_MODEL = "yourtts"
 DEFAULT_SPEED = 1.5

@@ -86,10 +86,12 @@ def llm_transform(text: str, api_key: str) -> tuple[str, str]:
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
             data = json.loads(response.read().decode("utf-8"))
-            result = data["choices"][0]["message"]["content"].strip()
+            result = _extract_message_text(data).strip()
             if result.startswith('"') and result.endswith('"'):
                 result = result[1:-1]
-            return result, "llm"
+            if result:
+                return result, "llm"
+            print("[OpenRouter] Empty content received, using rule fallback")
     except urllib.error.HTTPError as exc:
         error_body = exc.read().decode("utf-8", errors="ignore")
         print(f"[OpenRouter] HTTP {exc.code}: {error_body[:200]}")
@@ -99,3 +101,29 @@ def llm_transform(text: str, api_key: str) -> tuple[str, str]:
         print(f"[OpenRouter] Unexpected error: {exc}")
 
     return rocky_transform(text), "rule"
+
+
+def _extract_message_text(data: dict) -> str:
+    choices = data.get("choices") or []
+    if not choices:
+        return ""
+
+    message = choices[0].get("message") or {}
+    content = message.get("content")
+
+    if isinstance(content, str):
+        return content
+
+    if isinstance(content, list):
+        parts = []
+        for item in content:
+            if isinstance(item, str):
+                parts.append(item)
+                continue
+            if isinstance(item, dict):
+                text_value = item.get("text")
+                if isinstance(text_value, str):
+                    parts.append(text_value)
+        return "\n".join(part for part in parts if part)
+
+    return ""
